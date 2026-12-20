@@ -9,7 +9,7 @@ Ferramenta: ESLint 9 com a regra `sonarjs/cognitive-complexity` (limite 15), con
 - A análise estática encontra 12 alertas de complexidade cognitiva no código da biblioteca (`classes`, `functions`, `ranges`, `internal`, `index.js`). Cinco estão em `classes/range.js`.
 - O alerta do alvo aponta a função passada ao `comp.replace(...)` dentro de `replaceXRange` (linha 412), com complexidade **27**.
 - `npx tap` passa com 100% de cobertura de linhas, ramos, funções e instruções.
-- `npm run lint`, o lint do próprio projeto, passa sem erros.
+- `npm run eslint`, o lint do próprio projeto, passa sem erros. (`npm run lint` não serve como referência: o `postlint` roda o `template-oss-check`, que já falha no código original porque este é um fork — ele reclama dos workflows do GitHub e do `repository.url`, nada relacionado ao código.)
 
 ## Critério
 
@@ -19,10 +19,10 @@ A mudança só é aceita se **todas** as condições abaixo forem verdadeiras.
 2. **Nenhum alerta novo.** Fora o alerta do alvo, a análise estática não piora em relação ao baseline:
    - em cada arquivo, o número de alertas de complexidade é menor ou igual ao do baseline;
    - em `classes/range.js`, que tinha 5 alertas, o resultado tem **no máximo 4**;
-   - `npm run lint` continua passando.
+   - `npm run eslint` continua passando.
 3. **Testes.** `npx tap` termina com código 0: todos os testes passam e a cobertura continua em 100%. O tap do projeto já reprova a execução quando a cobertura cai abaixo de 100%; isso foi verificado adicionando um ramo não testado em `range.js`.
 4. **Sem silenciamento.** O diff não adiciona `eslint-disable`, `eslint-disable-next-line`, `NOSONAR`, `@ts-ignore`, `@ts-nocheck` nem diretivas equivalentes.
-5. **Escopo.** Só `classes/range.js` pode ser alterado. Não podem mudar: a pasta `test/`, `package.json`, as configurações do ESLint e do tap, este arquivo, o sensor e o git hook (`scripts/`) e o plugin do OpenCode (`.opencode/plugins/`). O plugin é conferido por hash, porque o `.gitignore` do projeto não permite versioná-lo.
+5. **Escopo.** Só `classes/range.js` pode ser alterado. Não podem mudar: a pasta `test/`, `package.json`, as configurações do ESLint e do tap, este arquivo, o sensor e o git hook (`scripts/`), o plugin do OpenCode (`.opencode/plugins/`) e o `opencode.jsonc`. O plugin e o `opencode.jsonc` são versionados com `git add -f` (o `.gitignore` do projeto ignora tudo na raiz) e, além do diff contra o commit base, são conferidos por hash.
 
 ## Justificativa
 

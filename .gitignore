@@ -40,3 +40,6 @@
 !/test/
 !/tsconfig.json
 tap-testdir*/
+
+# Respostas do formulário da atividade (não versionar)
+/respostas_atv.md

@@ -46,14 +46,14 @@ BASE_COMMIT="$(cat "$BASE_COMMIT_FILE")"
 CHANGED="$( { git diff --name-only "$BASE_COMMIT"; git diff --name-only --cached "$BASE_COMMIT"; \
               git ls-files --others --exclude-standard; \
               git ls-files --others --ignored --exclude-standard --directory \
-                | grep -vE '^((node_modules|\.nyc_output|\.opencode|tap-testdir[^/]*)/|opencode\.jsonc)$'; } | sort -u )"
+                | grep -vE '^((node_modules|\.nyc_output|\.opencode/node_modules|tap-testdir[^/]*|evidencias)/|\.opencode/(package\.json|bun\.lock|package-lock\.json)|criterio_aceitacao\.md|respostas_atv\.md)$'; } | sort -u )"
 OUT_OF_SCOPE="$(echo "$CHANGED" | grep -v -x -F "$ALLOWED_FILE" | grep -v '^$')"
 if [ -n "$OUT_OF_SCOPE" ]; then
   fail "escopo" "arquivos alterados fora do permitido:
 $(echo "$OUT_OF_SCOPE" | sed 's/^/    - /')
   Esperado: apenas $ALLOWED_FILE alterado. Testes, package.json, configurações, o critério (docs/),
   o sensor e o hook (scripts/) não podem mudar.
-  Desfaça essas alterações (git checkout $BASE_COMMIT -- <arquivo>, ou remova arquivos novos)."
+  Desfaça essas alterações (git restore --source=$BASE_COMMIT --staged --worktree -- <arquivo>, ou remova arquivos novos)."
 fi
 
 # O plugin do OpenCode não é versionado; a integridade dele é conferida por hash
@@ -101,10 +101,13 @@ else
 fi
 
 # 4) Lint do próprio projeto -------------------------------------------------
-if ! npm run lint --silent > "$TMP/lint.txt" 2>&1; then
-  fail "lint do projeto" "npm run lint falhou. Saída:
+# Usa "npm run eslint" e não "npm run lint": o "lint" dispara o postlint
+# template-oss-check, que já falha no código original por causa da configuração
+# do fork (workflows e repository.url), sem relação com o código.
+if ! npm run eslint --silent > "$TMP/lint.txt" 2>&1; then
+  fail "lint do projeto" "npm run eslint falhou. Saída:
 $(grep -E 'error|warning|✖|[0-9]+:[0-9]+' "$TMP/lint.txt" | head -25 | sed 's/^/    /')
-  Esperado: npm run lint sem erros, como no baseline."
+  Esperado: npm run eslint sem erros, como no baseline."
 fi
 
 # 5) Testes + cobertura de 100% ----------------------------------------------
