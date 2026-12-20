@@ -43,3 +43,7 @@ tap-testdir*/
 
 # Evidências da atividade (logs do sensor, sessão do agente, comparações)
 !/evidencias/
+
+# Respostas do formulário da atividade
+!/respostas_atv.md
+!/analise_critica.md
