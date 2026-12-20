@@ -418,71 +418,80 @@ const replaceXRange = (comp, options) => {
     const xM = isX(M)
     const xm = xM || isX(m)
     const xp = xm || isX(p)
-    const anyX = xp
 
-    if (gtlt === '=' && anyX) {
-      gtlt = ''
-    }
+    const normalizedGtlt = gtlt === '=' && xp ? '' : gtlt
+    const includePr = options.includePrerelease ? '-0' : ''
 
-    // if we're including prereleases in the match, then we need
-    // to fix this to -0, the lowest possible prerelease value
-    pr = options.includePrerelease ? '-0' : ''
+    const result = computeXRangeResult({
+      M,
+      m,
+      gtlt: normalizedGtlt,
+      pr: includePr,
+      xM,
+      xm,
+      xp,
+    })
 
-    if (xM) {
-      if (gtlt === '>' || gtlt === '<') {
-        // nothing is allowed
-        ret = '<0.0.0-0'
-      } else {
-        // nothing is forbidden
-        ret = '*'
-      }
-    } else if (gtlt && anyX) {
-      // we know patch is an x, because we have any x at all.
-      // replace X with 0
-      if (xm) {
-        m = 0
-      }
-      p = 0
-
-      if (gtlt === '>') {
-        // >1 => >=2.0.0
-        // >1.2 => >=1.3.0
-        gtlt = '>='
-        if (xm) {
-          M = +M + 1
-          m = 0
-          p = 0
-        } else {
-          m = +m + 1
-          p = 0
-        }
-      } else if (gtlt === '<=') {
-        // <=0.7.x is actually <0.8.0, since any 0.7.x should
-        // pass.  Similarly, <=7.x is actually <8.0.0, etc.
-        gtlt = '<'
-        if (xm) {
-          M = +M + 1
-        } else {
-          m = +m + 1
-        }
-      }
-
-      if (gtlt === '<') {
-        pr = '-0'
-      }
-
-      ret = `${gtlt + M}.${m}.${p}${pr}`
-    } else if (xm) {
-      ret = `>=${M}.0.0${pr} <${+M + 1}.0.0-0`
-    } else if (xp) {
-      ret = `>=${M}.${m}.0${pr
-      } <${M}.${+m + 1}.0-0`
-    }
-
-    debug('xRange return', ret)
-
-    return ret
+    debug('xRange return', result ?? ret)
+    return result ?? ret
   })
+}
+
+const computeXRangeResult = ({ M, m, gtlt, pr, xM, xm, xp }) => {
+  if (xM) {
+    return majorXRange(gtlt)
+  }
+  if (gtlt && xp) {
+    return operatorXRange({ M, m, gtlt, pr, xm })
+  }
+  if (xm) {
+    return `>=${M}.0.0${pr} <${+M + 1}.0.0-0`
+  }
+  if (xp) {
+    return `>=${M}.${m}.0${pr} <${M}.${+m + 1}.0-0`
+  }
+  return undefined
+}
+
+const majorXRange = (gtlt) => {
+  if (gtlt === '>' || gtlt === '<') {
+    return '<0.0.0-0'
+  }
+  return '*'
+}
+
+const operatorXRange = ({ M, m, gtlt, pr, xm }) => {
+  const coords = normalizeXCoords({ M, m, gtlt, xm })
+  const nextPr = coords.gtlt === '<' ? '-0' : pr
+  return `${coords.gtlt + coords.M}.${coords.m}.${coords.p}${nextPr}`
+}
+
+const normalizeXCoords = ({ M, m, gtlt, xm }) => {
+  let nextM = M
+  let nextm = xm ? 0 : m
+  let nextp = 0
+  let nextGtlt = gtlt
+
+  if (gtlt === '>') {
+    nextGtlt = '>='
+    if (xm) {
+      nextM = +M + 1
+      nextm = 0
+      nextp = 0
+    } else {
+      nextm = +m + 1
+      nextp = 0
+    }
+  } else if (gtlt === '<=') {
+    nextGtlt = '<'
+    if (xm) {
+      nextM = +M + 1
+    } else {
+      nextm = +m + 1
+    }
+  }
+
+  return { M: nextM, m: nextm, p: nextp, gtlt: nextGtlt }
 }
 
 // Because * is AND-ed with everything else in the comparator,
