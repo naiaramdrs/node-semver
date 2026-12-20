@@ -1,0 +1,8 @@
+=== Sensor replaceXRange (2026-12-20 13:37:23) ===
+
+REPROVADO [stage]
+  classes/range.js tem alterações fora do stage. Esperado: o conteúdo commitado igual ao avaliado (git add classes/range.js).
+OK [critério] replaceXRange (classes/range.js:409-438): nenhuma função acima de 15.
+OK [alertas] nenhum alerta novo de complexidade em relação ao baseline.
+
+RESULTADO: REPROVADO. Corrija os itens acima e tente o commit de novo.

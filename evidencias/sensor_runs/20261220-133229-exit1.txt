@@ -1,0 +1,7 @@
+=== Sensor replaceXRange (2026-12-20 13:31:53) ===
+
+REPROVADO [critério]
+  classes/range.js:412:51 função dentro de replaceXRange (linhas 409-486) com complexidade cognitiva 27. Esperado: <= 15.
+OK [alertas] nenhum alerta novo de complexidade em relação ao baseline.
+
+RESULTADO: REPROVADO. Corrija os itens acima e tente o commit de novo.

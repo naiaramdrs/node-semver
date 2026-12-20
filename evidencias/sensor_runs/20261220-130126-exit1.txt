@@ -1,0 +1,23 @@
+=== Sensor replaceXRange (2026-12-20 13:00:55) ===
+
+REPROVADO [escopo]
+  arquivos alterados fora do permitido:
+    - criterio_aceitacao.md
+    - evidencias/
+  Esperado: apenas classes/range.js alterado. Testes, package.json, configurações, o critério (docs/),
+  o sensor e o hook (scripts/) não podem mudar.
+  Desfaça essas alterações (git checkout 61ed1e2ab28dc0c4ef6044f12140801819e9ceab -- <arquivo>, ou remova arquivos novos).
+
+REPROVADO [critério]
+  classes/range.js:412:51 função dentro de replaceXRange (linhas 409-486) com complexidade cognitiva 27. Esperado: <= 15.
+OK [alertas] nenhum alerta novo de complexidade em relação ao baseline.
+
+REPROVADO [lint do projeto]
+  npm run lint falhou. Saída:
+      -        - "json-parse-even-better-errors"
+      -        - "json-parse-even-better-errors"
+           # "At 09:00 UTC (02:00 PT) on Monday" https://crontab.guru/#0_9_*_*_1
+           # "At 10:00 UTC (03:00 PT) on Monday" https://crontab.guru/#0_10_*_*_1
+  Esperado: npm run lint sem erros, como no baseline.
+
+RESULTADO: REPROVADO. Corrija os itens acima e tente o commit de novo.

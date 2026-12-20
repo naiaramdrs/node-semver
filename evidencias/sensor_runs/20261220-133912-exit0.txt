@@ -1,0 +1,5 @@
+=== Sensor replaceXRange (2026-12-20 13:38:39) ===
+OK [critério] replaceXRange (classes/range.js:409-438): nenhuma função acima de 15.
+OK [alertas] nenhum alerta novo de complexidade em relação ao baseline.
+
+APROVADO: todos os critérios foram atendidos.

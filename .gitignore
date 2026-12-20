@@ -41,5 +41,5 @@
 !/tsconfig.json
 tap-testdir*/
 
-# Respostas do formulário da atividade (não versionar)
-/respostas_atv.md
+# Evidências da atividade (logs do sensor, sessão do agente, comparações)
+!/evidencias/

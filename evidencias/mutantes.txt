@@ -1,0 +1,10 @@
+M1 '<' deixa de forçar -0 | morto pelos testes | comparações: 175996, diferenças: 4982 | DIFF "<0" {} <0.0.0-0 | <0.0.0
+M2 '<x' (major) passa a aceitar tudo | morto pelos testes | comparações: 176000, diferenças: 1678 | DIFF "<x" {} <0.0.0-0 | 
+M3 '=' só some se o minor for x | morto pelos testes | comparações: 176000, diferenças: 5526 | DIFF "=0.0" {} <0.1.0-0 | 0.0.0
+M4 '>1.2' soma como string (m + 1) | morto pelos testes | comparações: 176000, diferenças: 2474 | DIFF ">0.0" {} >=0.1.0 | THROW Invalid comparator: >=0.01.0
+M5 '<=1.x' soma como string (M + 1) | morto pelos testes | comparações: 176000, diferenças: 1942 | DIFF "<=0" {} <1.0.0-0 | THROW Invalid comparator: <01.0.0-0
+M6 includePrerelease ignorado | morto pelos testes | comparações: 176000, diferenças: 13990 | DIFF "0" { includePrerelease: true } <1.0.0-0 | >=0.0.0 <1.0.0-0
+M7 '1.x' perde o -0 do limite superior | morto pelos testes | comparações: 176000, diferenças: 8302 | DIFF "0" {} <1.0.0-0 | <1.0.0
+M8 '1.2.x' perde o -0 do limite superior | morto pelos testes | comparações: 176000, diferenças: 10764 | DIFF "0.0" {} <0.1.0-0 | <0.1.0
+M9 '>1.x' não zera o minor | morto pelos testes | comparações: 176000, diferenças: 7019 | DIFF "<0" {} <0.0.0-0 | THROW Invalid comparator: <0.undefined.0-0
+FIM

@@ -1,0 +1,125 @@
+ PASS ​ test/functions/compare-loose.js 30 OK 184.108ms
+​ PASS ​ test/preload.js 1 OK 63.427ms
+​ PASS ​ test/functions/coerce.js 227 OK 604.465ms
+​ PASS ​ test/index.js 1 OK 89.757ms
+​ PASS ​ test/functions/clean.js 13 OK 238.261ms
+​ PASS ​ test/map.js 52 OK 1s
+​ PASS ​ test/functions/cmp.js 545 OK 2s
+​ PASS ​ test/functions/diff.js 37 OK 411.754ms
+​ PASS ​ test/functions/compare-build.js 7 OK 136.961ms
+​ PASS ​ test/functions/gt.js 198 OK 3s
+​ PASS ​ test/functions/inc.js 512 OK 1s
+​ PASS ​ test/functions/compare.js 309 OK 2s
+​ PASS ​ test/functions/eq.js 272 OK 2s
+​ PASS ​ test/functions/gte.js 198 OK 2s
+​ PASS ​ test/bin/semver.js 50 OK 15s
+​ PASS ​ test/functions/minor.js 9 OK 36.344ms
+​ PASS ​ test/functions/major.js 9 OK 23.583ms
+​ PASS ​ test/functions/parse.js 16 OK 45.531ms
+​ PASS ​ test/functions/prerelease.js 9 OK 30.823ms
+​ PASS ​ test/functions/lte.js 198 OK 552.206ms
+​ PASS ​ test/functions/rcompare.js 4 OK 11.605ms
+​ PASS ​ test/functions/lt.js 198 OK 571.02ms
+​ PASS ​ test/functions/neq.js 272 OK 401.279ms
+​ PASS ​ test/functions/rsort.js 1 OK 21.963ms
+​ PASS ​ test/functions/sort.js 1 OK 26.669ms
+​ PASS ​ test/functions/patch.js 9 OK 23.673ms
+​ PASS ​ test/functions/truncate.js 230 OK 183.813ms
+​ PASS ​ test/functions/valid.js 16 OK 39.076ms
+​ PASS ​ test/classes/comparator.js 78 OK 367.826ms
+​ PASS ​ test/functions/satisfies.js 229 OK 105.243ms
+​ PASS ​ test/classes/index.js 1 OK 5.901ms
+​ PASS ​ test/internal/constants.js 3 OK 250.44ms
+​ PASS ​ test/internal/parse-options.js 19 OK 147.005ms
+​ PASS ​ test/internal/identifiers.js 12 OK 121.967ms
+​ PASS ​ test/internal/lrucache.js 2001 OK 1s
+​ PASS ​ test/internal/re.js 317 OK 662.405ms
+​ PASS ​ test/internal/debug.js 6 OK 6s
+​ PASS ​ test/classes/range.js 2960 OK 5s
+​ PASS ​ test/classes/semver.js 872 OK 6s
+​ PASS ​ test/integration/long-identifiers.js 1377 OK 771.968ms
+​ PASS ​ test/integration/whitespace.js 26 OK 2s
+​ PASS ​ test/ranges/gtr.js 136 OK 137.223ms
+​ PASS ​ test/ranges/max-satisfying.js 5 OK 31.417ms
+​ PASS ​ test/ranges/ltr.js 141 OK 61.909ms
+​ PASS ​ test/ranges/intersects.js 705 OK 1s
+​ PASS ​ test/ranges/min-satisfying.js 5 OK 184.251ms
+​ PASS ​ test/ranges/simplify.js 7 OK 72.195ms
+​ PASS ​ test/ranges/to-comparators.js 73 OK 325.841ms
+​ PASS ​ test/internal/trim-comparator-whitespace.js 398 OK 6s
+​ PASS ​ test/ranges/outside.js 278 OK 506.816ms
+​ PASS ​ test/ranges/min-version.js 43 OK 197.412ms
+​ PASS ​ test/ranges/subset.js 93 OK 572.789ms
+​ PASS ​ test/integration/comparator-normalization.js 8851 OK 11s
+​ PASS ​ test/ranges/valid.js 1392 OK 436.629ms
+
+
+                         
+  🌈 SUMMARY RESULTS 🌈  
+                         
+
+Suites:   ​54 passed​, ​54 of 54 completed
+Asserts:  ​​​23452 passed​, ​of 23452
+​Time:​   ​43s
+--------------------------------|---------|----------|---------|---------|-------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------------------|---------|----------|---------|---------|-------------------
+All files                       |     100 |      100 |     100 |     100 |                   
+ node-semver                    |     100 |      100 |     100 |     100 |                   
+  index.js                      |     100 |      100 |     100 |     100 |                   
+  map.js                        |     100 |      100 |     100 |     100 |                   
+  preload.js                    |     100 |      100 |     100 |     100 |                   
+ node-semver/bin                |     100 |      100 |     100 |     100 |                   
+  semver.js                     |     100 |      100 |     100 |     100 |                   
+ node-semver/classes            |     100 |      100 |     100 |     100 |                   
+  comparator.js                 |     100 |      100 |     100 |     100 |                   
+  index.js                      |     100 |      100 |     100 |     100 |                   
+  range.js                      |     100 |      100 |     100 |     100 |                   
+  semver.js                     |     100 |      100 |     100 |     100 |                   
+ node-semver/functions          |     100 |      100 |     100 |     100 |                   
+  clean.js                      |     100 |      100 |     100 |     100 |                   
+  cmp.js                        |     100 |      100 |     100 |     100 |                   
+  coerce.js                     |     100 |      100 |     100 |     100 |                   
+  compare-build.js              |     100 |      100 |     100 |     100 |                   
+  compare-loose.js              |     100 |      100 |     100 |     100 |                   
+  compare.js                    |     100 |      100 |     100 |     100 |                   
+  diff.js                       |     100 |      100 |     100 |     100 |                   
+  eq.js                         |     100 |      100 |     100 |     100 |                   
+  gt.js                         |     100 |      100 |     100 |     100 |                   
+  gte.js                        |     100 |      100 |     100 |     100 |                   
+  inc.js                        |     100 |      100 |     100 |     100 |                   
+  lt.js                         |     100 |      100 |     100 |     100 |                   
+  lte.js                        |     100 |      100 |     100 |     100 |                   
+  major.js                      |     100 |      100 |     100 |     100 |                   
+  minor.js                      |     100 |      100 |     100 |     100 |                   
+  neq.js                        |     100 |      100 |     100 |     100 |                   
+  parse.js                      |     100 |      100 |     100 |     100 |                   
+  patch.js                      |     100 |      100 |     100 |     100 |                   
+  prerelease.js                 |     100 |      100 |     100 |     100 |                   
+  rcompare.js                   |     100 |      100 |     100 |     100 |                   
+  rsort.js                      |     100 |      100 |     100 |     100 |                   
+  satisfies.js                  |     100 |      100 |     100 |     100 |                   
+  sort.js                       |     100 |      100 |     100 |     100 |                   
+  truncate.js                   |     100 |      100 |     100 |     100 |                   
+  valid.js                      |     100 |      100 |     100 |     100 |                   
+ node-semver/internal           |     100 |      100 |     100 |     100 |                   
+  constants.js                  |     100 |      100 |     100 |     100 |                   
+  debug.js                      |     100 |      100 |     100 |     100 |                   
+  identifiers.js                |     100 |      100 |     100 |     100 |                   
+  lrucache.js                   |     100 |      100 |     100 |     100 |                   
+  parse-options.js              |     100 |      100 |     100 |     100 |                   
+  re.js                         |     100 |      100 |     100 |     100 |                   
+  trim-comparator-whitespace.js |     100 |      100 |     100 |     100 |                   
+ node-semver/ranges             |     100 |      100 |     100 |     100 |                   
+  gtr.js                        |     100 |      100 |     100 |     100 |                   
+  intersects.js                 |     100 |      100 |     100 |     100 |                   
+  ltr.js                        |     100 |      100 |     100 |     100 |                   
+  max-satisfying.js             |     100 |      100 |     100 |     100 |                   
+  min-satisfying.js             |     100 |      100 |     100 |     100 |                   
+  min-version.js                |     100 |      100 |     100 |     100 |                   
+  outside.js                    |     100 |      100 |     100 |     100 |                   
+  simplify.js                   |     100 |      100 |     100 |     100 |                   
+  subset.js                     |     100 |      100 |     100 |     100 |                   
+  to-comparators.js             |     100 |      100 |     100 |     100 |                   
+  valid.js                      |     100 |      100 |     100 |     100 |                   
+--------------------------------|---------|----------|---------|---------|-------------------
