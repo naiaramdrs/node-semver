@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Git hook: barra commits feitos por fora do OpenCode.
+# Ativação: git config core.hooksPath scripts/hooks
+exec bash "$(git rev-parse --show-toplevel)/scripts/sensor.sh" --staged
